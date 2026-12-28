@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131d">
+<title>Metinden Reels — Kurgu Canavarı</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="./">🎬 <span>METİNDEN <b>REELS</b></span></a><span class="tag">KURGU CANAVARI • BAĞIMSIZ UYGULAMA</span></header>
+<main>
+<section class="hero"><div><p class="eyebrow">KONU → HİKÂYE → SAHNE → VİDEO</p><h1>Konuyu yaz.<br><em>Videon şekillensin.</em></h1><p class="sub">Bir konu gir; anlatım taslağı, sahne planı ve gerçek görsel aramaları tek yerde hazırlansın.</p></div><div class="hero-art"><div class="orbit"></div><div class="screen">▶<small>9:16 STORY STUDIO</small></div></div></section>
+<section class="workspace">
+<div class="panel inputs">
+<div class="panel-head"><span class="step">01</span><div><h2>Videonun konusunu belirle</h2><p>Tek cümle bile yeterli.</p></div></div>
+<label for="topic">KONU</label><textarea id="topic" placeholder="Örn: Camın tesadüfen keşfedilmesi ve insanlık tarihini nasıl değiştirdiği..." rows="4"></textarea>
+<div class="grid2"><div><label for="duration">VİDEO SÜRESİ</label><select id="duration"><option value="30">30 saniye</option><option value="45" selected>45 saniye</option><option value="60">60 saniye</option><option value="90">90 saniye</option></select></div><div><label for="visual">GÖRSEL TARZI</label><select id="visual"><option value="Gerçekçi belgesel görüntüleri">Gerçekçi görüntüler</option><option value="Gerçek görüntü ve 3D animasyon karışımı">Gerçek + 3D animasyon</option><option value="Sinematik 3D animasyon">3D animasyon</option></select></div></div>
+<label for="apiKey">GEMINI API ANAHTARI <small>(isteğe bağlı, tarayıcıda kalır)</small></label><input id="apiKey" type="password" placeholder="AI Studio anahtarını ekle">
+<p class="hint">Anahtar olmadan örnek anlatım ve sahne planı hazırlanır. Yapay zekâyla özgün hikâye için Gemini anahtarı gerekir.</p>
+<button id="generate" class="primary">✦ HİKÂYE VE SAHNELERİ OLUŞTUR</button>
+<div id="status" class="status" aria-live="polite">Hazır. Bir konu yaz ve başla.</div>
+</div>
+<div class="panel preview-panel">
+<div class="panel-head"><span class="step">02</span><div><h2>Video önizlemesi</h2><p>Sahneleri oluşturduktan sonra oynat.</p></div></div>
+<div class="preview-wrap"><canvas id="preview" width="540" height="960"></canvas><div id="empty" class="empty"><span>✧</span><b>Önizleme burada görünecek</b><small>Önce bir konu gir.</small></div></div>
+<div class="controls"><button id="play" class="secondary" disabled>▶ Oynat</button><button id="prev" class="secondary" disabled>‹</button><button id="next" class="secondary" disabled>›</button><span id="counter">0 / 0</span></div>
+</div>
+</section>
+<section class="panel script-panel">
+<div class="panel-head"><span class="step">03</span><div><h2>Anlatım ve sahne planı</h2><p>Metni düzenleyebilir, sahne görsellerini değiştirebilirsin.</p></div></div>
+<label for="script">ANLATIM METNİ</label><textarea id="script" rows="6" placeholder="Oluşturulan anlatım burada..."></textarea>
+<div class="actions"><button id="speak" class="secondary" disabled>🔊 Sesli önizle</button><label class="upload secondary">Ses dosyası ekle <input id="audioFile" type="file" accept="audio/*"></label><span id="audioName" class="hint">MP3 / WAV / M4A</span></div>
+<div id="scenes" class="scenes"><p class="hint">Sahne kartları henüz oluşturulmadı.</p></div>
+<div class="export-row"><div><b>Video çıktısı</b><p>9:16 • WebM kayıt • İndirilebilir dosya</p></div><button id="export" class="primary" disabled>⬇ VİDEOYU DIŞA AKTAR</button></div>
+<p class="footnote">Not: Bu ilk bağımsız sürüm, tarayıcıdaki konuşma sesini yalnızca önizler. Dışa aktarılan videoya ses eklemek için bir anlatım dosyası yükle. MP4 dönüştürme ve otomatik Türkçe TTS sonraki geliştirme adımıdır.</p>
+</section>
+</main>
+<footer>Kurgu Canavarı • Metinden Reels • Bağımsız modül</footer>
+<script src="app.js"></script>
+</body></html>
